@@ -53,7 +53,7 @@ Nmap reported all 1,000 scanned ports as filtered, consistent with Windows Firew
 |---|---|
 | `curl` test raised no alert | Disabled checksum validation with `-k none` |
 | Agent showed a VMnet address | The agent reaches the manager over VMware's virtual network |
-| No events reaching the dashboard | The agent was not reading `eve.json`. Checked `ossec.conf` and confirmed collection in `wazuh-logcollector.state` |
+| No events reaching the dashboard | The `eve.json` block was missing from `ossec.conf`. Added it and confirmed collection in `wazuh-logcollector.state` |
 | Rule fields missing in Discover | Switched from the events index to `wazuh-findings-v5-*` |
 
 ## Lessons learned
@@ -68,3 +68,4 @@ Nmap reported all 1,000 scanned ports as filtered, consistent with Windows Firew
 - Suricata is started manually and only detects; it does not block.
 - Encrypted traffic limits what Suricata can inspect.
 - During heavy logging, the agent's queue (1024) filled and dropped log lines. A proposed fix, not yet tested, is to log only alerts in Suricata's `eve.json`.
+- 27 rules failed to load (53,685 loaded successfully): 18 industrial protocol rules (DNP3, Modbus, ENIP), likely because those protocols are not enabled, and 9 Emerging Threats rules not yet investigated.
