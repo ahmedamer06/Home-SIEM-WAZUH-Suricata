@@ -52,7 +52,6 @@ Nmap reported all 1,000 scanned ports as filtered, consistent with Windows Firew
 | Problem | Finding and fix |
 |---|---|
 | `curl` test raised no alert | Disabled checksum validation with `-k none` |
-| Agent showed a VMnet address | The agent reaches the manager over VMware's virtual network |
 | No events reaching the dashboard | The `eve.json` block was missing from `ossec.conf`. Added it and confirmed collection in `wazuh-logcollector.state` |
 | Rule fields missing in Discover | Switched from the events index to `wazuh-findings-v5-*` |
 
