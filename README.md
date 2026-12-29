@@ -1,4 +1,4 @@
-# Home SIEM Lab: Wazuh 5.x and Suricata
+# Home SIEM Lab: Wazuh 5.0.0 and Suricata
 
 A home SIEM that detects network activity on a Windows 11 PC with Suricata and shows it in the Wazuh dashboard, tested with a web request and a port scan from Kali Linux.
 
@@ -19,7 +19,7 @@ flowchart LR
 | Component | Setup |
 |---|---|
 | Ubuntu Desktop VM | Wazuh 5.0.0 manager, indexer and dashboard |
-| Windows 11 PC | Npcap, Suricata with ET rules, and Wazuh agent enrolled with a token |
+| Windows 11 PC | Npcap, Suricata 8.0.9, ET Open rules (7.0.3 `emerging.rules.zip`), and Wazuh agent enrolled with a token |
 | Kali Linux VM (NAT) | External machine probing the Windows PC |
 
 ## Repository layout
