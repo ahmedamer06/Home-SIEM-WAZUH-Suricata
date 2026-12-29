@@ -1,0 +1,5 @@
+<!-- Add inside <ossec_config> in the Windows agent's ossec.conf -->
+<localfile>
+  <log_format>json</log_format>
+  <location>C:\Program Files\Suricata\log\eve.json</location>
+</localfile>

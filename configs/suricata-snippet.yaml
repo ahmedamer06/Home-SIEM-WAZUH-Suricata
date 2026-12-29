@@ -1,0 +1,12 @@
+# Only the settings changed from the default suricata.yaml.
+# Merge these into your own file and replace the placeholders.
+vars:
+  address-groups:
+    HOME_NET: "[<ETHERNET_SUBNET>/24,<PC_VMNET8_IP>]"
+    EXTERNAL_NET: "!$HOME_NET"
+
+default-rule-path: C:\Program Files\Suricata\rules
+
+rule-files:
+  # List each ET rule file by name here (the wildcard did not work on Windows).
+  - <ET_RULE_FILE>.rules
